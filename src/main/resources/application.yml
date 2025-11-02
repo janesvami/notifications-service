@@ -1,5 +1,5 @@
 server:
-  port: 777
+  port: 7770
   tomcat:
     uri-encoding: UTF-8
 spring:
@@ -17,6 +17,15 @@ spring:
           auth: true
           starttls:
             enable: true
+  kafka:
+    bootstrap-servers: localhost:9082
+    consumer:
+      bootstrap-servers: localhost:9082
+      group-id: notification-service-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual_immediate
 management:
   endpoints:
     web:
